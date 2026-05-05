@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шақырту</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: black;
+  }
+
+  /* фотолар толық қатар */
+  .slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* телефонға әдемі масштаб */
+  @media (max-width: 768px) {
+    .slide img {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop playsinline>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide"><img src="photo1.jpg"></div>
+<div class="slide"><img src="photo2.jpg"></div>
+<div class="slide"><img src="photo3.jpg"></div>
+<div class="slide"><img src="photo4.jpg"></div>
+
+<script>
+  const music = document.getElementById("music");
+
+  // autoplay try
+  window.addEventListener("load", () => {
+    music.play().catch(() => {});
+  });
+
+  // touch fix (iPhone/Android)
+  document.addEventListener("touchstart", () => {
+    music.play();
+  }, { once: true });
+
+  document.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+</script>
+
+</body>
+</html>
